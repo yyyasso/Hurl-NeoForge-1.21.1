@@ -14,28 +14,31 @@ public class Config {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     public static final ModConfigSpec.DoubleValue DENSITY_PENALTY_STRENGTH = BUILDER
-            .comment("Controls how strong the throw speed penalties are for maces enchanted with density")
-            .defineInRange("what", 1.0, 0.0, 1.0);
+            .comment("""
+                    Controls how strong the throw speed penalties are for maces enchanted with density.\
+                    
+                    By default (1.0) the penalties work at 100% strength. Set to 0.0 to remove the penalties entirely.""")
+            .defineInRange("density_penalty_strength", 1.0, 0.0, 1.0);
 
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> MACE_BREAKABLE_BLOCK_TAGS = BUILDER
-            .comment("\nA list of blocks that can be destroyed by a thrown mace smash.")
-            .defineListAllowEmpty("blocks", List.of(), () -> "", Config::validateName);
+    //public static final ModConfigSpec.ConfigValue<List<? extends String>> MACE_BREAKABLE_BLOCK_TAGS = BUILDER
+    //        .comment("\nA list of blocks that can be destroyed by a thrown mace smash.")
+    //        .defineListAllowEmpty("blocks", List.of(), () -> "", Config::validateName);
 
     static final ModConfigSpec SPEC = BUILDER.build();
-    private static Set<Block> cachedBreakableBlocks = null;
+    //private static Set<Block> cachedBreakableBlocks = null;
 
-    public static Set<Block> getAllowedBlocks() {
-        if (cachedBreakableBlocks == null) {
-            cachedBreakableBlocks = MACE_BREAKABLE_BLOCK_TAGS.get().stream()
-                    .map(ResourceLocation::tryParse)
-                    .filter(loc -> loc != null && BuiltInRegistries.BLOCK.containsKey(loc))
-                    .map(BuiltInRegistries.BLOCK::get)
-                    .collect(Collectors.toSet());
-        }
-        return cachedBreakableBlocks;
-    }
+    //public static Set<Block> getAllowedBlocks() {
+    //        if (cachedBreakableBlocks == null) {
+    //            cachedBreakableBlocks = MACE_BREAKABLE_BLOCK_TAGS.get().stream()
+    //                    .map(ResourceLocation::tryParse)
+    //                    .filter(loc -> loc != null && BuiltInRegistries.BLOCK.containsKey(loc))
+    //                    .map(BuiltInRegistries.BLOCK::get)
+    //                    .collect(Collectors.toSet());
+    //        }
+    //        return cachedBreakableBlocks;
+    //    }
 
-    private static boolean validateName(final Object obj) {
-        return obj instanceof String;
-    }
+    //private static boolean validateName(final Object obj) {
+    //    return obj instanceof String;
+    //}
 }

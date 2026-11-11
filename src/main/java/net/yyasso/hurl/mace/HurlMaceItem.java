@@ -35,6 +35,7 @@ import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.yyasso.hurl.Config;
 import net.yyasso.hurl.Hurl;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.jetbrains.annotations.NotNull;
@@ -101,7 +102,8 @@ public class HurlMaceItem extends MaceItem implements ProjectileItem {
                     if (world instanceof ServerLevel serverWorld) {
                         stack.hurtAndBreak(THROW_DURABILITY_DAMAGE, player, LivingEntity.getSlotForHand(user.getUsedItemHand()));
 
-                        float throwSpeed = DEFAULT_THROW_SPEED - (densityLevel * 0.1F) - (Math.signum(densityLevel) * 0.15F);
+                        double density_penalty = (densityLevel * 0.1F) - (Math.signum(densityLevel) * 0.15F);
+                        float throwSpeed = (float) (DEFAULT_THROW_SPEED - (density_penalty * Config.DENSITY_PENALTY_STRENGTH.get()));
                         if ((world.isThundering() && world.canSeeSky(user.blockPosition()) && hasChanneling(serverWorld, stack))) { throwSpeed += 0.85F; }
 
                         ThrownMace thrownMace = new ThrownMace(world, player, stack);
