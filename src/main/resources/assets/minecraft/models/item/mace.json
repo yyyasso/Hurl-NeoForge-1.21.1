@@ -1,0 +1,35 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "hurl:item/mace_in_hand"
+  },
+  "gui_light": "front",
+  "overrides": [
+    {
+      "predicate": {
+        "hurl:using": 1
+      },
+      "model": "hurl:item/mace_throwing_mixed"
+    }
+  ],
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/handheld_mace",
+      "textures": {
+        "layer0": "minecraft:item/mace"
+      }
+    },
+    "ground": {
+      "parent": "minecraft:item/handheld_mace",
+      "textures": {
+        "layer0": "minecraft:item/mace"
+      }
+    },
+    "fixed": {
+      "parent": "minecraft:item/handheld_mace",
+      "textures": {
+        "layer0": "minecraft:item/mace"
+      }
+    }
+  }
+}
