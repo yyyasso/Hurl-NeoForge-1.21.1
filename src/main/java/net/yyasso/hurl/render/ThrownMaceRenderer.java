@@ -15,7 +15,7 @@ import net.yyasso.hurl.mace.ThrownMace;
 import org.jetbrains.annotations.NotNull;
 
 public class ThrownMaceRenderer extends EntityRenderer<@NotNull ThrownMace> {
-    public static final ResourceLocation TEXTURE_LOCATION = ResourceLocation.fromNamespaceAndPath(Hurl.MODID, "textures/entity/mace.png");
+    public static final ResourceLocation TEXTURE_LOCATION = ResourceLocation.fromNamespaceAndPath(Hurl.ID, "textures/entity/mace.png");
     private final MaceEntityModel model;
 
     public ThrownMaceRenderer(final EntityRendererProvider.Context context) {

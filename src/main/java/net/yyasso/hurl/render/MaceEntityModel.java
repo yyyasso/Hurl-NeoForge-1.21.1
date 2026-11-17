@@ -14,7 +14,7 @@ import org.jetbrains.annotations.NotNull;
 
 // Made with Blockbench
 public class MaceEntityModel extends EntityModel<ThrownMace> {
-    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(Hurl.MODID, "textures/entity/mace.png"), "main");
+    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(Hurl.ID, "textures/entity/mace.png"), "main");
     private final ModelPart bb_main;
 
     public MaceEntityModel(ModelPart root) {

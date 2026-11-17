@@ -37,13 +37,13 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.function.Supplier;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
-@Mod(Hurl.MODID)
+@Mod(Hurl.ID)
 public class Hurl {
-    public static final String MODID = "hurl";
+    public static final String ID = "hurl";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
-            DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, MODID);
+            DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, ID);
 
     public static final Supplier<EntityType<ThrownMace>> MACE_ENTITY_TYPE =
             ENTITY_TYPES.register("mace", () -> EntityType.Builder.<ThrownMace>of(ThrownMace::new, MobCategory.MISC)
@@ -55,7 +55,7 @@ public class Hurl {
             );
 
     public static final ResourceKey<DamageType> FALLING_MACE_DAMAGE =
-            ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(MODID, "falling_mace"));
+            ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(ID, "falling_mace"));
 
     // Config variables
     // public static double DENSITY_PENALTY_STRENGTH;
@@ -66,7 +66,6 @@ public class Hurl {
         modEventBus.addListener(this::commonSetup);
         NeoForge.EVENT_BUS.register(this);
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
-        modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 
         ENTITY_TYPES.register(modEventBus);
     }
@@ -83,7 +82,7 @@ public class Hurl {
     public void onServerStarting(ServerStartingEvent event) {}
 
     // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
-    @EventBusSubscriber(modid = Hurl.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+    @EventBusSubscriber(modid = Hurl.ID, value = Dist.CLIENT)
     static class ClientModEvents {
         @SubscribeEvent
         static void onClientSetup(FMLClientSetupEvent event) {
@@ -92,7 +91,7 @@ public class Hurl {
 
             ItemProperties.register(
                     Items.MACE,
-                    ResourceLocation.fromNamespaceAndPath(Hurl.MODID, "using"),
+                    ResourceLocation.fromNamespaceAndPath(Hurl.ID, "using"),
                     (ClampedItemPropertyFunction)(
                             (
                                     stack,
@@ -105,7 +104,7 @@ public class Hurl {
         }
     }
 
-    @EventBusSubscriber(modid = Hurl.MODID, bus = EventBusSubscriber.Bus.MOD)
+    @EventBusSubscriber(modid = Hurl.ID)
     static class ModEventBusEvents {
         @SubscribeEvent
         static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -113,3 +112,4 @@ public class Hurl {
         }
     }
 }
+
